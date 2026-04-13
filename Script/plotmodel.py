@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import params
 from model import load_hypsometric_data, run_v_model
 
-def make_v_model_figure(output_dir='../Figure'):
+def make_v_model_figure(output_dir='Figure'):
     """
     Generate [V]_auth vs. anoxic seafloor fraction figure.
 
