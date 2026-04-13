@@ -3,6 +3,7 @@ plotmodel.py
 """
 
 import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -25,8 +26,8 @@ def make_v_model_figure(output_dir='../Figure'):
                Wu et al. (2019, GCA 244:403-415, DOI:10.1016/j.gca.2018.10.010)
     """
     os.makedirs(output_dir, exist_ok=True)
-
-    csv_path = os.path.join('hipsometric.csv')
+    cwd = Path(__file__).parent
+    csv_path = os.path.join(cwd, 'hipsometric.csv')
     Z_m, area_cm2 = load_hypsometric_data(csv_path)
     res = run_v_model(Z_m, area_cm2)
 
