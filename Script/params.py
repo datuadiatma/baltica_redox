@@ -15,9 +15,6 @@ A_total_cm2 = 3.61663e18  # cm²
 # Derived from bulk density ρ_b = 2.7 g cm⁻³, sediment column thickness
 
 # Kunert et al. (2023) Table 1 / SI.
-# BMAR_central = 4.3e-3  # g cm⁻² yr⁻¹  (400 kyr median)
-# BMAR_max = 5.7e-3      # g cm⁻² yr⁻¹  (300 kyr upper bound)
-# BMAR_min = 3.4e-3      # g cm⁻² yr⁻¹  (500 kyr lower bound)
 
 BMAR_central = 1.4e-3 # g cm⁻² yr⁻¹  
 BMAR_max = 1.6e-3      # g cm⁻² yr⁻¹  
@@ -113,5 +110,4 @@ MM_V = 50.94  # g mol⁻¹
 # Nonlinearity exponent (alpha) — V
 # ---------------------------------------------------------------------------
 # Same base case as Mo and Re: first-order linear scaling.
-# Reinhard et al. (2013) base case; adopted here pending higher-order analysis.
 alpha_V = 1.0  # dimensionless
