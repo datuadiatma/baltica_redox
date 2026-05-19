@@ -33,7 +33,7 @@ middelburg_k = 9.0e-4   # depth-decay constant [m⁻¹]
 # ---------------------------------------------------------------------------
 # Set to 1.0 for modern baseline; can be increased (e.g. 1–3×) to represent
 # enhanced weathering scenarios as in Kunert et al. (2023) Os-isotope analysis.
-riverine_multiplier = 1  # dimensionless
+riverine_multiplier = 1.0  # dimensionless
 
 # ===========================================================================
 # V — Vanadium parameters
