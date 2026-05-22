@@ -10,7 +10,7 @@ params.py — All model parameters for V mass balance model.
 A_total_cm2 = 3.61663e18  # cm²
 
 # ---------------------------------------------------------------------------
-# BMAR — Bulk sediment Mass Accumulation Rate (site-specific, Gordondale Member)
+# BMAR — Bulk sediment Mass Accumulation Rate
 # ---------------------------------------------------------------------------
 # Derived from bulk density ρ_b = 2.7 g cm⁻³, sediment column thickness
 
@@ -21,7 +21,7 @@ BMAR_max = 1.6e-3      # g cm⁻² yr⁻¹
 BMAR_min = 1.0e-3      # g cm⁻² yr⁻¹  
 
 # ---------------------------------------------------------------------------
-# Middelburg et al. (1997) organic-carbon flux parameterization — Eq. S4
+# Middelburg et al. (1997) organic-carbon flux parameterization
 # ---------------------------------------------------------------------------
 # Benthic Corg flux as a function of water depth z (in metres).
 #   b_Corg(z) = middelburg_A × exp(−middelburg_k × z)

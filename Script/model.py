@@ -131,7 +131,6 @@ def compute_b_prime_anoxic_V(A_anoxic_cm2):
 
     All burial rates in µg cm⁻² yr⁻¹; F_in_V in mol yr⁻¹.
     Unit conversion: divide µg total flux by (MM_V [g mol⁻¹] × 1e6 µg g⁻¹).
-    F_in_V = F_in_V_rivers − F_out_V_hydrothermal (see params.py).
 
     Returns
     -------
