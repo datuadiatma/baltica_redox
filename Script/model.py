@@ -9,6 +9,7 @@ Information.
 
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 
 import params
 
@@ -325,41 +326,3 @@ def check_mass_balance_V(A_anoxic_cm2):
     ok = np.all(conc_ratio > 0)
     return ok, conc_ratio
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
-
-if __name__ == '__main__':
-    import os
-    # -----------------------------------------------------------------------
-    # V model calibration and spot-check
-    # -----------------------------------------------------------------------
-    hipso_csv = os.path.join(os.path.dirname(__file__), 'hipsometric.csv')
-    Z_m, area_cm2 = load_hypsometric_data(hipso_csv)
-    print("\n=== V Model — r_V calibration ===")
-    r_v_computed, A_v_mod, F_corg_v_mod = calibrate_r_V(Z_m, area_cm2)
-    print(f"  Modern V anoxic area target : {params.A_anoxic_V_modern_cm2:.4e} cm²")
-    print(f"  Nearest hypsometric area    : {A_v_mod:.4e} cm²  "
-          f"({A_v_mod / params.A_total_cm2 * 100:.4f}% of total)")
-    print(f"  F_corg at modern V anoxic area: {F_corg_v_mod:.6e}")
-    print(f"  r_V (computed)              : {r_v_computed:.6f}")
-    print(f"  r_V (params.py)             : {params.r_V:.6f}")
-    if abs(r_v_computed - params.r_V) / params.r_V > 1e-3:
-        print("  WARNING: r_V mismatch > 0.1% — update params.r_V!")
-    else:
-        print("  r_V matches params.py to < 0.1% ✓")
-
-    res_v = run_v_model(Z_m, area_cm2)
-
-    ok_v, conc_ratio_v = check_mass_balance_V(area_cm2)
-    print("\n=== V Model spot-check ===")
-    print(f"Mass balance OK: {ok_v}")
-    print(f"  [V]_t/[V]_M range: [{conc_ratio_v.min():.4f}, {conc_ratio_v.max():.4f}]")
-
-    modern_idx_v = np.argmin(np.abs(res_v['aanoxic_frac'] -
-                                    params.A_anoxic_V_modern_cm2 / params.A_total_cm2))
-    print(f"\nAt modern V anoxic fraction ({res_v['aanoxic_frac'][modern_idx_v]*100:.4f}%):")
-    print(f"  b'_anoxic   = {res_v['b_prime'][modern_idx_v]:.6f} µg/cm²/yr  (expect ≈ {params.b_V_anoxic:.4f})")
-    print(f"  b^C_a       = {res_v['b_corg_tuned'][modern_idx_v]:.6f} µg/cm²/yr  (expect ≈ {params.b_V_anoxic:.4f})")
-    print(f"  b_scaled    = {res_v['b_scaled'][modern_idx_v]:.6f} µg/cm²/yr")
-    print(f"  [V]_auth (central BMAR) = {res_v['v_auth_central'][modern_idx_v]:.2f} µg/g")
