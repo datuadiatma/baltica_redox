@@ -125,7 +125,7 @@ def compute_aoxic_V(A_anoxic_cm2):
 # Eq. S3 — Revised steady-state anoxic burial rate (V)
 # ---------------------------------------------------------------------------
 
-def compute_b_prime_anoxic_V(A_anoxic_cm2):
+def compute_b_prime_anoxic_V(A_anoxic_cm2, Friv='default'):
     """
     Eq. S3 for V: b'_anoxic = b^M_anoxic × (F_in_V / Σ[A_x × b_x]).
 
@@ -146,7 +146,12 @@ def compute_b_prime_anoxic_V(A_anoxic_cm2):
     # Convert to mol yr⁻¹: 1 g = 1e6 µg; MM_V in g mol⁻¹
     sum_Axbx_mol = sum_Axbx_ug / (params.MM_V * 1e6)
 
-    effective_Fin = params.F_in_V * params.riverine_multiplier
+    if Friv == 'default': 
+        riverine_multiplier = params.riverine_multiplier
+    else:
+        riverine_multiplier = Friv
+
+    effective_Fin = params.F_in_V * riverine_multiplier
     return params.b_V_anoxic * (effective_Fin / sum_Axbx_mol)
 
 
@@ -245,7 +250,7 @@ def compute_v_auth(b_scaled, bmar):
 # Top-level V model runner
 # ---------------------------------------------------------------------------
 
-def run_v_model(Z_m, area_cm2):
+def run_v_model(Z_m, area_cm2, Friv='default'):
     """
     Run the full V mass balance model over the hypsometric curve.
 
@@ -281,7 +286,11 @@ def run_v_model(Z_m, area_cm2):
 
     F_corg = cumulative_fcorg(Z_m, area_cm2)
 
-    b_prime = compute_b_prime_anoxic_V(A_anoxic)
+    if Friv == 'default':
+        b_prime = compute_b_prime_anoxic_V(A_anoxic)
+    else:
+        b_prime = compute_b_prime_anoxic_V(A_anoxic, Friv=Friv)    
+    
     b_ct    = compute_b_corg_tuned_V(F_corg, A_anoxic)
     b_sc    = compute_b_scaled_V(b_prime, b_ct)
 
