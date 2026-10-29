@@ -1,0 +1,19 @@
+basin,time_slice,age_window_ka,quantity,units,mean,median,sd_1sigma,n_cores,ci95_low,ci95_high,mean_g_m2_yr,method,source_table,data_archive
+Atlantic,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.92,1.66,1.27,334,1.78,2.06,19.2,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Pacific,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.38,0.84,2.62,136,0.93,1.83,13.8,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Indian,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.54,1.17,1.24,83,1.27,1.81,15.4,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Southern,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.16,0.94,1.05,275,1.03,1.28,11.6,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Arctic,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,2.39,1.48,1.82,12,1.34,3.44,23.9,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Global,Late Holocene,0-5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.56,1.13,,840,1.48,1.65,15.6,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Atlantic,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,3.41,2.03,4.73,92,2.42,4.39,34.1,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Pacific,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.6,1.22,2.2,108,1.18,2.03,16,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Indian,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.83,1.42,1.17,21,1.32,2.34,18.3,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Southern,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,1.3,0.72,1.38,36,0.84,1.76,13,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Arctic,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,0.38,0.26,0.28,5,0.13,0.64,3.8,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Global,LGM,18.5-23.5,bulk 230Th-normalized mass flux,g/cm2/kyr,2,1.38,,262,1.81,2.19,20,230Th normalization (preserved rain rate),Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Atlantic,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.84,1.37,1.62,71,1.46,2.22,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Pacific,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.39,1.18,0.63,67,1.23,1.54,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Indian,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.21,1.13,0.64,17,0.9,1.52,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Southern,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.16,0.93,0.71,25,0.88,1.44,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Arctic,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.6,1.6,0.84,2,0.42,2.78,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
+Global,LGM/Holocene,ratio,mass flux ratio (paired cores),dimensionless,1.45,1.22,,182,1.38,1.53,,230Th normalization,Costa et al. 2020 Table 2,https://www.ncdc.noaa.gov/paleo/study/28791
