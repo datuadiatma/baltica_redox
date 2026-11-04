@@ -5,6 +5,11 @@ Reinhard et al. (2013, PNAS).
 
 All equation references (S2–S8) are from Kunert et al. (2023) Supplementary 
 Information.
+
+Total seafloor area: every function that needs it takes an optional
+`A_total_cm2` argument. If omitted (None), params.A_total_cm2 (modern) is
+used, so modern runs behave exactly as before. For paleo hypsometric curves,
+pass the curve's own total, e.g. A_total_cm2=area_cm2.max().
 """
 
 import numpy as np
@@ -12,6 +17,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 import params
+
+
+def _resolve_A_total(A_total_cm2):
+    """Return the total seafloor area to use: explicit value or modern default."""
+    return params.A_total_cm2 if A_total_cm2 is None else A_total_cm2
+
 
 # ---------------------------------------------------------------------------
 # Hypsometric curve I/O
@@ -113,31 +124,38 @@ def cumulative_fcorg(Z_m, area_cm2):
 # Eq. S2 — Oxic area (V version: no intermediate area)
 # ---------------------------------------------------------------------------
 
-def compute_aoxic_V(A_anoxic_cm2):
+def compute_aoxic_V(A_anoxic_cm2, A_total_cm2=None):
     """
     Eq. S2 for V: A_oxic = A_total − A_anoxic.
 
     V has no significant intermediate (suboxic) sink (Nielsen 2020), so
     A_intermediate_V_cm2 = 0 and the oxic area fills the remainder.
+
+    A_total_cm2 : float, optional
+        Total seafloor area [cm²]. Defaults to params.A_total_cm2 (modern).
     """
-    return params.A_total_cm2 - params.A_intermediate_V_cm2 - A_anoxic_cm2
+    A_total = _resolve_A_total(A_total_cm2)
+    return A_total - params.A_intermediate_V_cm2 - A_anoxic_cm2
 
 # ---------------------------------------------------------------------------
 # Eq. S3 — Revised steady-state anoxic burial rate (V)
 # ---------------------------------------------------------------------------
 
-def compute_b_prime_anoxic_V(A_anoxic_cm2, Friv='default'):
+def compute_b_prime_anoxic_V(A_anoxic_cm2, Friv='default', A_total_cm2=None):
     """
     Eq. S3 for V: b'_anoxic = b^M_anoxic × (F_in_V / Σ[A_x × b_x]).
 
     All burial rates in µg cm⁻² yr⁻¹; F_in_V in mol yr⁻¹.
     Unit conversion: divide µg total flux by (MM_V [g mol⁻¹] × 1e6 µg g⁻¹).
 
+    A_total_cm2 : float, optional
+        Total seafloor area [cm²]. Defaults to params.A_total_cm2 (modern).
+
     Returns
     -------
     b_prime : float or ndarray  [µg cm⁻² yr⁻¹]
     """
-    A_oxic = compute_aoxic_V(A_anoxic_cm2)
+    A_oxic = compute_aoxic_V(A_anoxic_cm2, A_total_cm2)
     # Total sedimentary removal flux in µg yr⁻¹
     sum_Axbx_ug = (
         A_oxic                          * params.b_V_oxic
@@ -147,7 +165,7 @@ def compute_b_prime_anoxic_V(A_anoxic_cm2, Friv='default'):
     # Convert to mol yr⁻¹: 1 g = 1e6 µg; MM_V in g mol⁻¹
     sum_Axbx_mol = sum_Axbx_ug / (params.MM_V * 1e6)
 
-    if Friv == 'default': 
+    if isinstance(Friv, str) and Friv == 'default':
         riverine_multiplier = params.riverine_multiplier
     else:
         riverine_multiplier = Friv
@@ -163,6 +181,10 @@ def compute_b_prime_anoxic_V(A_anoxic_cm2, Friv='default'):
 def calibrate_r_V(Z_m, area_cm2):
     """
     Compute r_V so that b^C_a = b^M_anoxic at the modern V anoxic area.
+
+    Calibrate on the MODERN (ETOPO) curve only. r_V is a modern-ocean scaling
+    constant; recalibrating it on a paleo curve partly cancels the
+    hypsometric signal you are trying to test.
 
     Calibration equation (from Eq. S6 solved at modern conditions):
         r_V = b_V_anoxic × A_anoxic_V_modern / (F_corg_modern × MM_V)
@@ -251,7 +273,7 @@ def compute_v_auth(b_scaled, bmar):
 # Top-level V model runner
 # ---------------------------------------------------------------------------
 
-def run_v_model(Z_m, area_cm2, Friv='default'):
+def run_v_model(Z_m, area_cm2, Friv='default', A_total_cm2=None):
     """
     Run the full V mass balance model over the hypsometric curve.
 
@@ -268,6 +290,11 @@ def run_v_model(Z_m, area_cm2, Friv='default'):
         seafloor is treated as anoxic.
     area_cm2 : ndarray, shape (N,)
         Cumulative seafloor area above each depth [cm²] = A_anoxic.
+    Friv : 'default' or float
+        Riverine input multiplier.
+    A_total_cm2 : float, optional
+        Total seafloor area [cm²]. None → params.A_total_cm2 (modern).
+        For a paleo curve, pass area_cm2.max().
 
     Returns
     -------
@@ -280,18 +307,29 @@ def run_v_model(Z_m, area_cm2, Friv='default'):
         'b_corg_tuned'    : ndarray  — carbon-tuned burial rate b^C_a [µg cm⁻² yr⁻¹]
         'b_scaled'        : ndarray  — offshore-scaled burial rate [µg cm⁻² yr⁻¹]
         'F_corg'          : ndarray  — cumulative Corg flux [implicit units]
+        'A_total_cm2'     : float    — total seafloor area used [cm²]
     """
+    A_total = _resolve_A_total(A_total_cm2)
     A_anoxic = area_cm2
 
-    aanoxic_frac = A_anoxic / params.A_total_cm2
+    # Rows where anoxic area exceeds the total give negative oxic area. The
+    # modern ETOPO curve slightly overshoots params.A_total_cm2 at its deepest
+    # rows (~100% anoxia)
+    over = A_anoxic > A_total * 1.01
+    if np.any(over):
+        import warnings
+        warnings.warn(
+            f"{over.sum()} rows have area > A_total ({A_total:.3e} cm²; "
+            f"curve max {A_anoxic.max():.3e}). Ignore those rows, or for a "
+            "paleo curve pass A_total_cm2=area_cm2.max().",
+            stacklevel=2,
+        )
+
+    aanoxic_frac = A_anoxic / A_total
 
     F_corg = cumulative_fcorg(Z_m, area_cm2)
 
-    if Friv == 'default':
-        b_prime = compute_b_prime_anoxic_V(A_anoxic)
-    else:
-        b_prime = compute_b_prime_anoxic_V(A_anoxic, Friv=Friv)    
-    
+    b_prime = compute_b_prime_anoxic_V(A_anoxic, Friv=Friv, A_total_cm2=A_total)
     b_ct    = compute_b_corg_tuned_V(F_corg, A_anoxic)
     b_sc    = compute_b_scaled_V(b_prime, b_ct)
 
@@ -308,21 +346,22 @@ def run_v_model(Z_m, area_cm2, Friv='default'):
         'b_corg_tuned':     b_ct,
         'b_scaled':         b_sc,
         'F_corg':           F_corg,
+        'A_total_cm2':      A_total,
     }
 
 # ---------------------------------------------------------------------------
 # Mass-conservation check (V)
 # ---------------------------------------------------------------------------
 
-def check_mass_balance_V(A_anoxic_cm2):
+def check_mass_balance_V(A_anoxic_cm2, A_total_cm2=None):
     """
     Verify that V removal fluxes balance input flux at steady state.
 
     Returns concentration ratio [V]_t / [V]_M = b'_anoxic / b^M_anoxic.
-    Must be > 0 everywhere; should equal ~1 at modern anoxic fraction (0.211%).
+    Must be > 0 everywhere; should equal ~1 at modern anoxic fraction (0.211%)
+    when run with the modern A_total.
     """
-    b_prime = compute_b_prime_anoxic_V(A_anoxic_cm2)
+    b_prime = compute_b_prime_anoxic_V(A_anoxic_cm2, A_total_cm2=A_total_cm2)
     conc_ratio = b_prime / params.b_V_anoxic
     ok = np.all(conc_ratio > 0)
     return ok, conc_ratio
-
