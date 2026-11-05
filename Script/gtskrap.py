@@ -9,12 +9,10 @@ author: Datu Adiatma
 email: me[at]adtma[dot]pw / yadiatma[at]fsu[dot]edu
 
 """
-import numpy as np
-import matplotlib.pyplot as plt
-import pandas as pd
-
 import matplotlib.image as mpimg
-from matplotlib.patches import Rectangle, Polygon
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Polygon, Rectangle
 
 # Global Stage, Lithostrat, and Profile PNG
 

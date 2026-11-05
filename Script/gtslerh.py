@@ -1,9 +1,6 @@
-import numpy as np
-import matplotlib.pyplot as plt
-import pandas as pd
-
 import matplotlib.image as mpimg
-from matplotlib.patches import Rectangle, Polygon
+import pandas as pd
+from matplotlib.patches import Rectangle
 
 bios = pd.read_csv('../Data/Lerhamn_Biostratigraphy.csv')
 
