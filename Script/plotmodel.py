@@ -17,11 +17,6 @@ def make_v_model_figure(output_dir='Figure'):
     """
     Generate [V]_auth vs. anoxic seafloor fraction figure.
 
-    No Kunert reference to compare against (V is novel); instead shows:
-    - The BMAR uncertainty envelope (Gordondale member bounds)
-    - A vertical line marking the modern anoxic seafloor fraction (0.211%)
-    - Annotations for the modern [V]_auth at the central BMAR
-
     Reference: Nielsen (2020, Cambridge Elements, DOI:10.1017/9781108863438);
                Wu et al. (2019, GCA 244:403-415, DOI:10.1016/j.gca.2018.10.010)
     """
