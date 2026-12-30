@@ -8,7 +8,7 @@ oceans**.
 ## Repository Structure
 - ***Data***
     
-    contains geochemical, geographical, sedimentological and diversity data to 
+    Contains geochemical, geographical, sedimentological and diversity data to 
     reproduce figures in the paper
 
 - ***Figure***
@@ -24,10 +24,8 @@ oceans**.
         
         - `agecalibration.ipynb` : recalibrate age model from original age to
                                    GTS2020
-
         - `bmar.ipynb`           : calculate BMAR and compare with Cenozoic data 
                                    (Costa et al)
-
         - `compilation.ipynb`    : statistical analyses (loess, bootstrap etc) and
                                    scripts to generate the early Paleozoic
                                    compilation figure
@@ -69,17 +67,28 @@ oceans**.
 
 ## Citations
 If you use any portion of the scripts, figures, or analyses presented in this
-repository, please cite the main paper as following:
+repository, please cite the main paper as following (BiBTeX):
+```bibtex
+@article{ADIATMA2027120561,
+title = {Oscillatory paleoredox conditions in early Paleozoic oceans},
+journal = {Earth and Planetary Science Letters},
+volume = {701},
+pages = {120561},
+year = {2027},
+issn = {0012-821X},
+doi = {https://doi.org/10.1016/j.epsl.2026.120561},
+url = {https://www.sciencedirect.com/science/article/pii/S0012821X26007387},
+author = {Y. Datu Adiatma and Anders Lindskog and Mackenzie S. Fravel and Josh T. Crissey and Merid Schwartz and Gary A. White and Per Ahlberg and Rachel E.B. Reid and Timothy W. Lyons and Nevin P. Kozik and Benjamin C. Gill and Jeremy D. Owens and Seth A. Young}
+}
+```
+
+or (plaintext):
 ```bash
-Adiatma, Y. Datu, Anders Lindskog, Mackenzie S. Fravel, et al. 
-“Oscillatory Paleoredox Conditions in Early Paleozoic Oceans.” 
-Earth and Planetary Science Letters 701 (March 2027): 120561. 
-https://doi.org/10.1016/j.epsl.2026.120561.
+Adiatma, Y.D., Lindskog, A., Fravel, M.S., Crissey, J.T., Schwartz, M., White, G.A., Ahlberg, P., Reid, R.E.B., Lyons, T.W., Kozik, N.P., Gill, B.C., Owens, J.D., Young, S.A., 2027. Oscillatory paleoredox conditions in early Paleozoic oceans. Earth and Planetary Science Letters 701, 120561. https://doi.org/10.1016/j.epsl.2026.120561
 ```
 
 ## Contact
 If you have any questions or comments please feel free reach out to me via 
 email:
  - yadiatma@fsu.edu
- 
  - datu.adiatma@proton.me
